@@ -108,6 +108,27 @@ class Ryan:
 
 ### 🚀 Featured Projects
 
+#### 🌿 LeafDoc
+
+> **[plant-advisor](https://github.com/RyanK-glitch/plant-advisor)** · **[try the live app](https://plant-advisor.victoriousbeach-0c1589c9.southeastasia.azurecontainerapps.io)**: my final-year dissertation project, a crop disease advisor for Indian farmers. Upload a photo of a leaf to get a diagnosis, treatment advice checked against Indian government records, and a report in plain language in 11 languages.
+
+```mermaid
+flowchart LR
+    A[📷 Leaf photo] --> B[YOLO11m-cls<br/>14 disease classes]
+    B --> C[🔎 RAG retrieval<br/>LangChain + ChromaDB]
+    C --> D[🛡️ Rule engine<br/>verified PPQS / CIBRC data]
+    D --> E[🤖 Gemini<br/>explains the evidence]
+    E --> F[🌐 Report in 11 languages]
+```
+
+| Metric | Value |
+|:--|:--|
+| 🌾 Accuracy on real field photos | **92.44 %** (847 images) |
+| 🔬 Accuracy on lab photos | **94.77 %** (1,779 images) |
+| 📈 Field accuracy before fine-tuning | 2.13 % |
+| 🌱 Crops | Maize · Potato · Rice · Wheat |
+| ⚙️ Stack | YOLO11 · LangChain · ChromaDB · Streamlit · Docker · Azure |
+
 #### 🏦 TechRisk Compliance Desk
 
 > **[techrisk-compliance-desk](https://github.com/RyanK-glitch/techrisk-compliance-desk)**: a RAG assistant over 27 MAS notices, guidelines and FAQs on technology risk management. Ask what Singapore's tech risk rules require and get an answer that cites the exact notice and paragraph, or a clear refusal when the documents don't cover the question.
@@ -133,26 +154,39 @@ flowchart LR
 | 📊 Evaluation | RAGAS harness, 42 questions, 3 retrieval setups compared |
 | ⚙️ Stack | FastAPI · Chroma · sentence-transformers · Docker · pytest |
 
-#### 🌱 Plant Disease Safe-RAG Advisory
+#### 🗂️ Deskhand
 
-> **[plant-disease-safe-rag-advisory](https://github.com/RyanK-glitch/plant-disease-safe-rag-advisory)**: my final-year dissertation project. Upload a photo of a leaf to get a diagnosis, treatment advice checked against Indian government records, and a report in plain language in 11 languages.
+> **[deskhand](https://github.com/RyanK-glitch/deskhand)**: a private AI agent for the Mac that writes real Word, Excel and PowerPoint files, answers questions about your documents, and handles email and calendar. It runs on a Qwen3-4B model I fine-tuned with LoRA, entirely on the laptop.
 
 ```mermaid
 flowchart LR
-    A[📷 Leaf photo] --> B[YOLO11m-cls<br/>14 disease classes]
-    B --> C[🔎 RAG retrieval<br/>LangChain + ChromaDB]
-    C --> D[🛡️ Rule engine<br/>verified PPQS / CIBRC data]
-    D --> E[🤖 Gemini<br/>explains the evidence]
-    E --> F[🌐 Report in 11 languages]
+    U[💬 Request] --> R[Router<br/>picks up to 8 of 31 tools]
+    R --> M[🤖 Qwen3-4B + LoRA<br/>on Apple silicon]
+    M --> P{Sends or<br/>changes anything?}
+    P -- no --> T[🛠️ Run the tool]
+    P -- yes --> H[🖐️ Ask the user]
+    H -- approved --> T
+    T --> M
 ```
 
-| Metric | Value |
+| Feature | Details |
 |:--|:--|
-| 🎯 Top-1 accuracy | **97.94 %** |
-| 🎯 Top-5 accuracy | **100 %** |
-| 📉 Validation loss | 0.075 |
-| 🖼️ Dataset | 11,666 train / 3,550 val images |
-| 🌾 Crops | Maize · Potato · Rice · Wheat |
+| 🎯 Fine-tuning | Right tool **91.0 % → 97.5 %**, exact arguments **63.0 % → 75.5 %** on 200 held-out prompts |
+| 🛠️ Tools | 31, covering Office files, SQL on spreadsheets, web, email and calendar |
+| 🛡️ Safety | Approval rules are enforced in code, not left to the model |
+| 🔌 Integrations | Model Context Protocol, as both client and server |
+| ⚙️ Stack | MLX · FastAPI · SQLite · Swift · pytest |
+
+#### 🪐 Second Orbit
+
+> **[second-orbit](https://github.com/RyanK-glitch/second-orbit)**: a production-style marketplace for second-hand goods, with escrow payments, messaging, reviews and a staff back office. It is a portfolio project that runs in test mode only.
+
+| Feature | Details |
+|:--|:--|
+| 💳 Payments | Per-seller escrow on Stripe Connect, with disputes, refunds and chargebacks |
+| 🔐 Accounts | Social sign-in, email verification and two-factor sign-in |
+| ✅ Testing | 88 unit tests and 65 browser tests, including WCAG 2.1 AA scans |
+| ⚙️ Stack | Next.js · React · TypeScript · Postgres · Docker |
 
 ---
 

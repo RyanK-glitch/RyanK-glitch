@@ -62,6 +62,8 @@ class Ryan:
         <li>LangChain + ChromaDB vector search</li>
         <li>BGE embeddings over PDFs and tables</li>
         <li><b>Safe-RAG</b>: rule engine checks the facts, the LLM only explains them</li>
+        <li>Hybrid search (BM25 + vectors) with cross-encoder re-ranking</li>
+        <li>Cited answers checked in code, evaluated with <b>RAGAS</b></li>
       </ul>
     </td>
     <td width="50%" valign="top">
@@ -98,12 +100,40 @@ class Ryan:
   <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" />
   <img src="https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white" />
   <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" />
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
   <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
 </p>
 
 ---
 
-### 🚀 Featured Project: Plant Disease Safe-RAG Advisory
+### 🚀 Featured Projects
+
+#### 🏦 TechRisk Compliance Desk
+
+> **[techrisk-compliance-desk](https://github.com/RyanK-glitch/techrisk-compliance-desk)**: a RAG assistant over 27 MAS notices, guidelines and FAQs on technology risk management. Ask what Singapore's tech risk rules require and get an answer that cites the exact notice and paragraph, or a clear refusal when the documents don't cover the question.
+
+```mermaid
+flowchart LR
+    Q[❓ Question] --> V[Vector search<br/>bge-large + Chroma]
+    Q --> B[BM25<br/>keyword search]
+    V --> F[Reciprocal<br/>rank fusion]
+    B --> F
+    F --> R[Cross-encoder<br/>re-rank top 5]
+    R --> L[🤖 Gemini / Ollama<br/>answers from clauses only]
+    L --> C{Citations<br/>valid?}
+    C -- yes --> A[📑 Cited answer +<br/>audit trail]
+    C -- no --> X[🚫 Refusal]
+```
+
+| Feature | Details |
+|:--|:--|
+| 📄 Corpus | 27 MAS notices, guidelines & FAQs, chunked one clause per chunk |
+| 🔎 Retrieval | Hybrid vector + BM25 with cross-encoder re-ranking |
+| 🛡️ Grounding | Citations checked in code; an uncited answer is replaced with a refusal |
+| 📊 Evaluation | RAGAS harness, 42 questions, 3 retrieval setups compared |
+| ⚙️ Stack | FastAPI · Chroma · sentence-transformers · Docker · pytest |
+
+#### 🌱 Plant Disease Safe-RAG Advisory
 
 > **[plant-disease-safe-rag-advisory](https://github.com/RyanK-glitch/plant-disease-safe-rag-advisory)**: my final-year dissertation project. Upload a photo of a leaf to get a diagnosis, treatment advice checked against Indian government records, and a report in plain language in 11 languages.
 
